@@ -21,6 +21,17 @@ export default function TextForm(props) {
     // console.log("Uppercae was clicked" + text);
     navigator.clipboard.writeText(text);
   }
+  const handleExtraSpaces = () =>{
+    let newText = text.split(/[ ]+/);
+    setText(newText.join(" "));
+  }
+
+const speak = () => {
+  let msg = new SpeechSynthesisUtterance();
+  msg.text = text;
+  window.speechSynthesis.speak(msg);
+}
+
   const handleOnChange =(event) => {
     // console.log("On Changed");
     setText(event.target.value)
@@ -35,9 +46,11 @@ export default function TextForm(props) {
             <textarea className="form-control" id="myBox" value={text} onChange={handleOnChange} rows="8"></textarea>
         </div>
         <button className="btn-btn-primary bg-success mx-1 my-2" onClick={handleUpClick}>Convert to Uppercase</button>
-        <button className="btn-btn-primary bg-success mx-1" onClick={handleClClick}>Clear</button>
-        <button className="btn-btn-primary bg-success mx-1" onClick={handleLoClick}>Convert to Lowercase</button>
-        <button className="btn-btn-primary bg-success mx-1" onClick={handleCpyClick}>Copy Text</button>
+        <button className="btn-btn-primary bg-success mx-1 my-1" onClick={handleClClick}>Clear</button>
+        <button className="btn-btn-primary bg-success mx-1 my-1" onClick={handleLoClick}>Convert to Lowercase</button>
+        <button className="btn-btn-primary bg-success mx-1 my-1" onClick={handleCpyClick}>Copy Text</button>
+        <button className="btn-btn-primary bg-success mx-1 my-1" onClick={handleExtraSpaces}>Handle Spaces</button>
+        <button className="btn-btn-primary bg-success mx-1 my-1" onClick={speak}>Speak</button>
     </div>
 
     <div className="container my-3">
