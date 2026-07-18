@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 
 export default function Navbar(props) {
   return (
-     <nav className="navbar navbar-expand-lg navbar-secondary bg-success">
+     <nav className={`navbar navbar-expand-lg navbar-${props.mode} bg-${props.mode}`}>
   <div className="container-fluid"> 
     <a className="navbar-brand" href="/">{props.title}</a>
     <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,8 +25,12 @@ export default function Navbar(props) {
       </ul>
       <form className="d-flex" role="search">
         <input className="form-control me-2 mx-1" type="search" placeholder="Search" aria-label="Search"/>
-        <button className="btn btn-success" type="submit">Search</button>
+        <button className="btn btn-success mx-1" type="submit">Search</button>
       </form>
+      <div className={`form-check form-switch my-1 text-${props.mode==='light'?'dark':'light'}`}>
+        <input className="form-check-input mx-1 my-1" onClick={props.toggleMode} type="checkbox" role="switch" id="flexSwitchCheckDefault"/>
+        <label className="form-check-label mx-2 " htmlFor="flexSwitchCheckDefault">Enable Dark Mood</label>
+      </div>
     </div>
   </div>
 </nav>
