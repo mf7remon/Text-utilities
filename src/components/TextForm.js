@@ -7,30 +7,46 @@ export default function TextForm(props) {
   const handleUpClick = () => {
     let newText = text.toUpperCase();
     setText(newText);
+    props.showAlert("Text is Uppercased","success")
   };
 
   const handleLoClick = () => {
     let newText = text.toLowerCase();
     setText(newText);
+    props.showAlert("Text is Lowercased","success")
   };
 
   const handleClClick = () => {
     setText("");
+    props.showAlert("Text is cleard","success")
   };
 
   const handleCpyClick = () => {
     navigator.clipboard.writeText(text);
+    props.showAlert("Text is Coppied","success")
   };
 
   const handleExtraSpaces = () => {
     let newText = text.split(/[ ]+/);
     setText(newText.join(" "));
+    props.showAlert("Extra Space is Removed","success")
   };
 
   const speak = () => {
     let msg = new SpeechSynthesisUtterance();
     msg.text = text;
     window.speechSynthesis.speak(msg);
+    props.showAlert("Speaking","success")
+  };
+  const paste = async() => {
+    try {
+      let pasteText = await navigator.clipboard.readText();
+      setText(text + pasteText);
+      props.showAlert("Text is Pasted","success")
+    } 
+    catch(error) {
+      console.log("Paste failed", error);
+    }
   };
 
   const handleOnChange = (event) => {
@@ -54,7 +70,7 @@ export default function TextForm(props) {
             onChange={handleOnChange}
             rows="8"
             style={{
-              backgroundColor: props.mode === "dark" ? "#343a40" : "white",
+              backgroundColor: props.mode === "dark" ? "#284d71" : "white",
               color: props.mode === "dark" ? "white" : "black"
             }}
           ></textarea>
@@ -82,6 +98,9 @@ export default function TextForm(props) {
 
         <button className="btn btn-success mx-1 my-1" onClick={speak}>
           Speak
+        </button>
+        <button className="btn btn-success mx-1 my-1" onClick={paste}>
+          Paste
         </button>
       </div>
 

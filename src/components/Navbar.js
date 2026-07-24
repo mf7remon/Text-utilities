@@ -46,6 +46,7 @@ export default function Navbar(props) {
               type="search"
               placeholder="Search"
               aria-label="Search"
+              
             />
 
             <button className="btn btn-success mx-1" type="submit">
@@ -63,7 +64,7 @@ export default function Navbar(props) {
             />
 
             <label className="form-check-label mx-2" htmlFor="flexSwitchCheckDefault">
-              Enable Dark Mode
+              Enable Blue Mode
             </label>
           </div>
         </div>

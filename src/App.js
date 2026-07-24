@@ -3,19 +3,30 @@ import './App.css';
 import Navbar from './components/Navbar';
 import TextForm from './components/TextForm';
 import React, { useState } from 'react';
+import Alert from './components/Alert';
 
 function App() {
 
   const [mode, setMode] = useState('light');
+  const [alert,setAlert] = useState(null);
+
+  const showAlert =(message, type)=>{
+    setAlert({
+      mgs:message,
+      type: type
+    })
+  }
 
   const toggleMode = () => {
     if (mode === 'light') {
       setMode('dark');
-      document.body.style.backgroundColor = '#212529';
+      document.body.style.backgroundColor = '#022a52';
+      showAlert("Dark Mode Is Enabled", "success")
     }
     else {
       setMode('light');
       document.body.style.backgroundColor = 'white';
+      showAlert("Light Mode Is Enabled", "success")
     }
   }
 
@@ -28,8 +39,11 @@ function App() {
         toggleMode={toggleMode}
       />
 
+      <Alert alert={alert} />
+
       <div className="container my-3">
         <TextForm
+          showAlert={showAlert}
           heading="Enter the text to analyse"
           mode={mode}
         />
