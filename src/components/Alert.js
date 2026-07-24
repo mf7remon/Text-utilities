@@ -8,7 +8,7 @@ function Alert(props) {
   return (
     props.alert && <div className={`alert alert-${props.alert.type} alert-dismissible fade show`} role="alert" style={{justifyContent:"center",width:"100%",textAlign:"center"}}>
         <strong >{capitalize(props.alert.type)}</strong>: {capitalize(props.alert.mgs)}
-        <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        
     </div>
   )
 }
